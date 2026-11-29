@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Elimind TV — Watch, share and discover videos.">
+  <title>Elimind TV — Watch • Share • Discover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="home"><span class="brand-mark">E</span><span>elimind<span class="brand-tv">TV</span></span></a>
+      <div class="side-scroll">
+        <div class="side-label">MENU</div>
+        <button class="nav-item active" data-view="home"><span>⌂</span> Home</button>
+        <button class="nav-item" data-view="explore"><span>⌕</span> Explore</button>
+        <button class="nav-item" data-view="subscriptions"><span>▣</span> Subscriptions</button>
+        <button class="nav-item" data-view="history"><span>◷</span> History</button>
+        <button class="nav-item" data-view="playlists"><span>☷</span> Playlists</button>
+        <div class="side-label category-label">EXPLORE CATEGORIES</div>
+        <div id="categoryNav"></div>
+        <div class="side-bottom">
+          <div class="side-label">YOUR SPACE</div>
+          <button class="nav-item" data-view="channel"><span>♙</span> My channel</button>
+          <button class="nav-item" data-action="upload"><span>＋</span> Upload video</button>
+        </div>
+      </div>
+      <div class="sidebar-foot">© 2026 Elimind TV<br><span>Watch • Share • Discover</span></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <a class="mobile-brand" href="#" data-view="home"><span class="brand-mark">E</span> elimind<span class="brand-tv">TV</span></a>
+        <form class="search-wrap" id="searchForm"><span>⌕</span><input id="searchInput" type="search" placeholder="Search videos, creators and topics..." autocomplete="off"><button type="submit">Search</button></form>
+        <div class="top-actions">
+          <button class="upload-top" data-action="upload">＋ <span>Upload</span></button>
+          <div id="accountArea"><button class="btn-ghost" data-action="login">Log in</button><button class="btn-primary" data-action="signup">Sign up</button></div>
+        </div>
+      </header>
+      <div class="content" id="content">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="live-dot"></span> YOUR WORLD. YOUR VIDEOS.</div>
+            <h1>Watch. Share.<br><span>Discover more.</span></h1>
+            <p>Find the videos you love, discover new creators and share your story with the world.</p>
+            <div class="hero-actions"><button class="btn-primary btn-large" data-view="explore">Explore videos <span>→</span></button><button class="btn-outline btn-large" data-action="signup">Join Elimind</button></div>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="play-glow"><span>▶</span></div><div class="art-tag tag-one">✦ Discover</div><div class="art-tag tag-two">▶ Create</div><div class="art-tag tag-three">♡ Connect</div></div>
+          <div class="hero-glow"></div>
+        </section>
+        <section class="quick-stats">
+          <div><strong id="statVideos">12</strong><span>Videos to explore</span></div><i></i><div><strong>11</strong><span>Categories</span></div><i></i><div><strong>∞</strong><span>Stories to discover</span></div>
+        </section>
+        <section class="section-block">
+          <div class="section-heading"><div><div class="eyebrow muted">HANDPICKED FOR YOU</div><h2>Featured videos</h2></div><button class="text-link" data-view="explore">Explore all <span>→</span></button></div>
+          <div class="video-grid featured-grid" id="featuredGrid"></div>
+        </section>
+        <section class="section-block">
+          <div class="section-heading"><div><div class="eyebrow muted">FRESH FROM THE COMMUNITY</div><h2>Latest videos</h2></div><button class="text-link" data-view="explore">See all <span>→</span></button></div>
+          <div class="video-grid" id="latestGrid"></div>
+        </section>
+        <section class="creator-banner"><div class="creator-icon">✦</div><div><h3>Your creativity belongs here.</h3><p>Start your channel and share what you love with the Elimind community.</p></div><button class="btn-primary" data-action="upload">Start creating <span>→</span></button></section>
+        <footer><span>© 2026 Elimind TV</span><span>Made for creators and curious minds.</span><a href="#" data-view="home">Back to top ↑</a></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"><button class="modal-close" data-action="close" aria-label="Close">×</button><div id="modalContent"></div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
